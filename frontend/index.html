@@ -3,80 +3,224 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Traffic Rules and Fine Advisor</title>
+<title>Traffic Rules and Fine Advisor — Check a case, see the fine and the reason</title>
+<meta name="description" content="Enter a traffic case and instantly see the violations, fine category, advice, and the exact reasoning behind the decision.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-  <div class="wrap">
+<div class="ambient" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="#home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 22 20H2L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.15" fill="currentColor"/></svg></span>
+    <span class="brand-text"><strong>Traffic Advisor</strong><small>Rules · Fines · Reasons</small></span>
+  </a>
+  <nav class="nav" aria-label="Main pages">
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#advisor" data-nav="advisor">Check a Case</a>
+    <a href="#rules" data-nav="rules">Rules</a>
+    <a href="#how" data-nav="how">How It Works</a>
+    <a href="#about" data-nav="about">About</a>
+  </nav>
+  <a class="top-cta" href="#advisor">Try it now</a>
+</header>
+<main>
+<section class="page" id="page-home">
+  <div class="wrap hero">
     <p class="eyebrow">AIC372 · Knowledge Representation and Reasoning</p>
-    <h1>Traffic Rules <span>and Fine Advisor</span></h1>
-    <p class="sub">Neuro-symbolic demo: Deep Learning evidence becomes symbolic facts,
-    then a forward-chaining inference engine derives violations, fine category and advice — with a full reasoning trace.</p>
+    <h1>Check a traffic case.<br><span>See the fine — and exactly why.</span></h1>
+    <p class="lead">This website takes a driving case — speed, licence, and what was detected — and instantly tells you <strong>which rules were broken</strong>, <strong>which fine category applies</strong>, and <strong>what the driver should do next</strong>. Every decision comes with a step-by-step reasoning trace, so nothing is a black box.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#advisor">Check a case now <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn ghost" href="#how">See how it works</a>
+    </div>
     <div class="stats">
-      <div><strong>25</strong><small>logical rules</small></div>
-      <div><strong>τ = 0.70</strong><small>DL confidence threshold</small></div>
-      <div><strong>Forward</strong><small>chaining inference</small></div>
+      <div><strong>25</strong><small>traffic rules in the knowledge base</small></div>
+      <div><strong>4</strong><small>ready-made sample cases to try</small></div>
+      <div><strong>100%</strong><small>decisions explained with a trace</small></div>
     </div>
   </div>
-</header>
-
-<main class="wrap grid">
-  <section class="card">
-    <h2>Case details</h2>
-    <label>Driver ID <input id="driver" value="driver1"></label>
-    <label>Vehicle ID <input id="vehicle" value="car1"></label>
-    <div class="row">
-      <label>Speed (km/h) <input id="speed" type="number" value="95" min="0"></label>
-      <label>Speed limit (km/h) <input id="limit" type="number" value="60" min="1"></label>
+  <div class="wrap">
+    <h2 class="section-title">How to use it — 3 simple steps</h2>
+    <div class="cards3">
+      <article class="info-card"><span class="step-num">1</span><h3>Enter the case</h3><p>Driver and vehicle, the speed and the speed limit, licence status, and tick what was detected — no helmet, red light crossed, phone use, and more.</p></article>
+      <article class="info-card"><span class="step-num">2</span><h3>Press “Check this case”</h3><p>The system first checks how confident the detection is, then applies all 25 traffic rules one by one to the facts of your case.</p></article>
+      <article class="info-card"><span class="step-num">3</span><h3>Read the result</h3><p>You get the violations, the fine category, clear advice — and the full reasoning trace showing which rule produced which conclusion.</p></article>
     </div>
-    <label>Licence
-      <select id="licence">
-        <option value="valid">Valid</option>
-        <option value="none">No licence</option>
-        <option value="expired">Expired licence</option>
-      </select>
-    </label>
-    <label>DL detection confidence: <b id="confVal">0.90</b>
-      <input id="confidence" type="range" min="0" max="1" step="0.01" value="0.90">
-    </label>
-    <fieldset>
-      <legend>Detected / observed</legend>
-      <label class="check"><input type="checkbox" id="no_helmet"> No helmet (motorcycle)</label>
-      <label class="check"><input type="checkbox" id="motorcycle"> Rides motorcycle</label>
-      <label class="check"><input type="checkbox" id="no_seat_belt"> No seat belt</label>
-      <label class="check"><input type="checkbox" id="red_light"> Red light crossed</label>
-      <label class="check"><input type="checkbox" id="wrong_way"> Wrong way</label>
-      <label class="check"><input type="checkbox" id="phone"> Using phone</label>
-      <label class="check"><input type="checkbox" id="illegal_parking"> Illegal parking</label>
-      <label class="check"><input type="checkbox" id="owner"> Driver owns vehicle</label>
-      <label class="check"><input type="checkbox" id="previous_many"> Many previous violations</label>
-      <label class="check"><input type="checkbox" id="emergency"> Emergency vehicle</label>
-      <label class="check"><input type="checkbox" id="on_duty"> On duty</label>
-    </fieldset>
-    <button id="run">Run inference</button>
-    <div class="samples">
-      <button data-sample="speed">Sample: severe speeding</button>
-      <button data-sample="helmet">Sample: no helmet</button>
-      <button data-sample="emergency">Sample: ambulance exception</button>
-      <button data-sample="uncertain">Sample: uncertain DL (p &lt; τ)</button>
+    <h2 class="section-title">What you get in every result</h2>
+    <div class="cards3">
+      <article class="info-card"><h3>Violations found</h3><p>Every broken rule, named in plain words — overspeeding, no helmet, wrong way, and so on.</p></article>
+      <article class="info-card"><h3>Fine category</h3><p>Minor, moderate, major or enhanced — including repeat-offender and licence-review warnings.</p></article>
+      <article class="info-card"><h3>Advice + reasoning</h3><p>What the driver should do next, plus the exact chain of rules behind the decision.</p></article>
     </div>
-  </section>
-
-  <section class="card" id="resultCard">
-    <h2>Advisor result</h2>
-    <div id="result"><p class="muted">Fill the case and press “Run inference”.</p></div>
-  </section>
-</main>
-
-<section class="wrap card">
-  <h2>Knowledge base — 25 rules</h2>
-  <div id="rules" class="rules"><p class="muted">Loading rules from backend…</p></div>
+    <h2 class="section-title">Sample output — this is exactly what you will see</h2>
+    <div class="sample-output">
+      <div class="verdict bad"><h3>2 violations found — fine applies</h3><p>Example case: driver1 in car1, 95 km/h in a 60 km/h limit (35 km/h over), many previous violations.</p></div>
+      <div class="output-summary">
+        <div><small>Driver / vehicle</small><strong>driver1 / car1</strong></div>
+        <div><small>Speed</small><strong>95 / 60 km/h (+35)</strong></div>
+        <div><small>Fine status</small><strong>Fine applies</strong></div>
+        <div><small>Licence review</small><strong>Yes</strong></div>
+      </div>
+      <h3 class="out-title">Violations</h3>
+      <span class="badge bad">Overspeeding</span><span class="badge bad">Severe overspeeding</span>
+      <h3 class="out-title">Fine category</h3>
+      <span class="badge warn">Moderate</span><span class="badge warn">Major</span><span class="badge warn">Enhanced</span><span class="badge bad">Repeat offender</span>
+      <h3 class="out-title">Advice for the driver</h3>
+      <ul class="advice"><li>Reduce speed and stay within the posted limit.</li><li>Pay the fine and follow the traffic rules.</li></ul>
+      <h3 class="out-title">Reasoning trace (why)</h3>
+      <div class="trace">R1: SpeedAboveLimit(car1) AND Drives(driver1, car1) -&gt; Violation(driver1, overspeeding)
+R2: SpeedFarAboveLimit(car1) AND Drives(driver1, car1) -&gt; Violation(driver1, severe_overspeeding)
+R13: Violation(driver1, severe_overspeeding) -&gt; FineCategory(driver1, major)</div>
+      <a class="btn primary" href="#advisor">Run this case yourself</a>
+    </div>
+    <div class="example-band">
+      <div><h2>Try a ready-made example</h2><p>Not sure where to start? Open the advisor with a sample case already filled in — severe speeding, no helmet, an ambulance exception, or an uncertain detection.</p></div>
+      <a class="btn primary" href="#advisor">Open the advisor</a>
+    </div>
+    <p class="fine-note">Note: this demo shows fine <em>categories</em> only. Official fine amounts must be verified from the current government schedule.</p>
+  </div>
 </section>
 
-<footer class="wrap">
-  <p>Traffic Rules and Fine Advisor · AIC372 semester project demo.
-  Fine categories only — official amounts must be verified from the current schedule.</p>
+<section class="page" id="page-advisor" hidden>
+  <div class="wrap">
+    <p class="eyebrow">Check a Case</p>
+    <h1 class="page-title">Enter the case, get the verdict</h1>
+    <p class="lead">Fill in what happened, press the gold button, and read the result. Or tap a sample case and watch it run instantly.</p>
+    <div class="samples" role="group" aria-label="Sample cases">
+      <span class="samples-label">Try a sample:</span>
+      <button data-sample="speed">Severe speeding</button>
+      <button data-sample="helmet">No helmet</button>
+      <button data-sample="emergency">Ambulance exception</button>
+      <button data-sample="uncertain">Uncertain detection</button>
+    </div>
+    <div class="advisor-grid">
+      <form class="card" id="caseForm">
+        <fieldset><legend><span class="step-num small">1</span> Who is driving?</legend>
+          <div class="row">
+            <label>Driver ID <input id="driver" value="driver1" autocomplete="off"></label>
+            <label>Vehicle ID <input id="vehicle" value="car1" autocomplete="off"></label>
+          </div>
+          <label>Driving licence
+            <select id="licence"><option value="valid">Valid licence</option><option value="none">No licence</option><option value="expired">Expired licence</option></select>
+          </label>
+        </fieldset>
+        <fieldset><legend><span class="step-num small">2</span> How fast were they going?</legend>
+          <div class="row">
+            <label>Speed (km/h) <input id="speed" type="number" value="95" min="0"></label>
+            <label>Speed limit (km/h) <input id="limit" type="number" value="60" min="1"></label>
+          </div>
+          <p class="hint" id="speedHint"></p>
+        </fieldset>
+        <fieldset><legend><span class="step-num small">3</span> What was detected?</legend>
+          <p class="hint">Tick everything the camera / officer observed in this case.</p>
+          <div class="checks">
+            <label class="check"><input type="checkbox" id="no_helmet"> No helmet</label>
+            <label class="check"><input type="checkbox" id="motorcycle"> Riding a motorcycle</label>
+            <label class="check"><input type="checkbox" id="no_seat_belt"> No seat belt</label>
+            <label class="check"><input type="checkbox" id="red_light"> Red light crossed</label>
+            <label class="check"><input type="checkbox" id="wrong_way"> Wrong way driving</label>
+            <label class="check"><input type="checkbox" id="phone"> Using phone while driving</label>
+            <label class="check"><input type="checkbox" id="illegal_parking"> Illegal parking</label>
+            <label class="check"><input type="checkbox" id="owner"> Driver owns the vehicle</label>
+            <label class="check"><input type="checkbox" id="previous_many"> Many previous violations</label>
+            <label class="check"><input type="checkbox" id="emergency"> Emergency vehicle (e.g. ambulance)</label>
+            <label class="check"><input type="checkbox" id="on_duty"> Driver was on duty</label>
+          </div>
+        </fieldset>
+        <fieldset><legend><span class="step-num small">4</span> How sure is the detection?</legend>
+          <label class="conf-label">Detection confidence: <b id="confVal">0.90</b>
+            <input id="confidence" type="range" min="0" max="1" step="0.01" value="0.90"></label>
+          <p class="hint" id="confHint"></p>
+        </fieldset>
+        <button class="btn primary big" id="run" type="submit">Check this case</button>
+      </form>
+      <section class="card result-card" aria-live="polite">
+        <h2>Output</h2>
+        <p class="muted output-intro">Your complete output appears here: verdict, case summary, violations, fine category, detection evidence, advice, the full reasoning trace, and the plain program output you can copy.</p>
+        <div id="result"><p class="muted">Press “Check this case”, or tap a sample above.</p></div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-rules" hidden>
+  <div class="wrap">
+    <p class="eyebrow">Knowledge Base</p>
+    <h1 class="page-title">The 25 rules behind every decision</h1>
+    <p class="lead">These are the exact rules the advisor applies. Each one is written in plain words, with the formal logic underneath — the same logic the inference engine runs.</p>
+    <div class="rule-filters" role="group" aria-label="Filter rules">
+      <button data-filter="all" class="active">All 25</button>
+      <button data-filter="violation">Violations</button>
+      <button data-filter="fine">Fines</button>
+      <button data-filter="exception">Exceptions</button>
+      <button data-filter="advice">Advice</button>
+    </div>
+    <div id="rules" class="rules"><p class="muted">Loading rules from the backend…</p></div>
+  </div>
+</section>
+
+<section class="page" id="page-how" hidden>
+  <div class="wrap">
+    <p class="eyebrow">How It Works</p>
+    <h1 class="page-title">From camera detection to an explained verdict</h1>
+    <p class="lead">The advisor is a <strong>neuro-symbolic</strong> system: a Deep Learning (DL) side detects what happened, and a symbolic reasoning side applies written traffic rules. Detection alone never decides the fine — the rules do, and they show their work.</p>
+    <div class="pipeline">
+      <article class="pipe-step"><span class="step-num">1</span><h3>Detection (DL evidence)</h3><p>The camera model reports events with a confidence score — for example “speed above limit, p = 0.94”.</p></article>
+      <div class="pipe-arrow" aria-hidden="true">→</div>
+      <article class="pipe-step"><span class="step-num">2</span><h3>Confidence check (τ = 0.70)</h3><p>Only detections with confidence at least <strong>0.70</strong> become facts. Anything weaker is rejected, so an unsure detection can never create a fine.</p></article>
+      <div class="pipe-arrow" aria-hidden="true">→</div>
+      <article class="pipe-step"><span class="step-num">3</span><h3>Rule reasoning</h3><p>A forward-chaining inference engine applies the 25 rules to the facts, deriving violations, fine category and advice step by step.</p></article>
+      <div class="pipe-arrow" aria-hidden="true">→</div>
+      <article class="pipe-step"><span class="step-num">4</span><h3>Explained verdict</h3><p>The result shows the conclusion <em>and</em> the reasoning trace — every derived fact with the rule that produced it.</p></article>
+    </div>
+    <h2 class="section-title">Two ideas worth knowing</h2>
+    <div class="cards3 two">
+      <article class="info-card"><h3>Uncertain detection = no fine</h3><p>If the model is only 64% sure about illegal parking (p = 0.64, below τ = 0.70), that evidence is rejected and no violation is derived. Try the “Uncertain detection” sample in the advisor to see it.</p><a class="text-link" href="#advisor">Try it in the advisor →</a></article>
+      <article class="info-card"><h3>Exceptions override fines</h3><p>An ambulance on duty may exceed the limit: the violation is still recorded, but rule R20 waives the fine and R21 records that the exception won. Try the “Ambulance exception” sample.</p><a class="text-link" href="#advisor">Try it in the advisor →</a></article>
+    </div>
+    <h2 class="section-title">Fine categories at a glance</h2>
+    <div class="fine-table">
+      <div><span class="badge ok">Minor</span><p>e.g. riding without a helmet</p></div>
+      <div><span class="badge warn">Moderate</span><p>e.g. overspeeding above the limit</p></div>
+      <div><span class="badge bad">Major</span><p>e.g. severe overspeeding (30+ km/h over) or crossing a red light</p></div>
+      <div><span class="badge bad">Enhanced</span><p>repeat offender with many previous violations — licence review may follow</p></div>
+    </div>
+    <p class="fine-note">Categories only — official amounts must be verified from the current schedule.</p>
+  </div>
+</section>
+
+<section class="page" id="page-about" hidden>
+  <div class="wrap narrow">
+    <p class="eyebrow">About</p>
+    <h1 class="page-title">About this project</h1>
+    <p class="lead"><strong>Traffic Rules and Fine Advisor</strong> is a semester project for <strong>AIC372 — Knowledge Representation and Reasoning</strong> at COMSATS University Islamabad, Attock Campus. It shows how Deep Learning detection and symbolic logical reasoning work together: the model observes, the rules decide, and every decision is explained.</p>
+    <h2 class="section-title">What is inside</h2>
+    <div class="cards3">
+      <article class="info-card"><h3>Knowledge base</h3><p>25 Horn-clause rules covering violations, fine categories, repeat offenders, licence review, emergency exceptions and advice.</p></article>
+      <article class="info-card"><h3>Inference engine</h3><p>A forward-chaining engine written from scratch in Python — no ready-made rule engine — that derives new facts until no rule can fire.</p></article>
+      <article class="info-card"><h3>Neuro-symbolic link</h3><p>DL detections become symbolic facts only above the confidence threshold τ = 0.70, keeping weak evidence out of the reasoning.</p></article>
+    </div>
+    <h2 class="section-title">How this website is built</h2>
+    <p class="body-text">A small frontend (these pages) talks to a Python backend. The backend holds the knowledge base and inference engine and answers three requests: <code>GET /api/health</code>, <code>GET /api/rules</code> and <code>POST /api/advise</code>. The same engine also runs as a standalone executable program.</p>
+    <h2 class="section-title">Limits of this demo</h2>
+    <ul class="limits">
+      <li>Fine <strong>categories</strong> are shown, not official amounts — verify amounts from the current schedule.</li>
+      <li>Detections are entered through the form to demonstrate the reasoning; a live camera model can feed the same facts.</li>
+      <li>Rules cover the cases in the project knowledge base; real traffic law has more provisions.</li>
+    </ul>
+    <div class="example-band">
+      <div><h2>See it decide a case</h2><p>Open the advisor, pick a sample, and read the reasoning trace.</p></div>
+      <a class="btn primary" href="#advisor">Open the advisor</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <p><strong>Traffic Rules and Fine Advisor</strong> · AIC372 semester project demo</p>
+    <nav aria-label="Footer"><a href="#home">Home</a><a href="#advisor">Check a Case</a><a href="#rules">Rules</a><a href="#how">How It Works</a><a href="#about">About</a></nav>
+    <p class="muted">Fine categories only — official amounts must be verified from the current schedule.</p>
+  </div>
 </footer>
 <script src="app.js"></script>
 </body>
