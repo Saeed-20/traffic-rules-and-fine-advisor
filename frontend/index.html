@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic Rules and Fine Advisor</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">AIC372 · Knowledge Representation and Reasoning</p>
+    <h1>Traffic Rules <span>and Fine Advisor</span></h1>
+    <p class="sub">Neuro-symbolic demo: Deep Learning evidence becomes symbolic facts,
+    then a forward-chaining inference engine derives violations, fine category and advice — with a full reasoning trace.</p>
+    <div class="stats">
+      <div><strong>25</strong><small>logical rules</small></div>
+      <div><strong>τ = 0.70</strong><small>DL confidence threshold</small></div>
+      <div><strong>Forward</strong><small>chaining inference</small></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap grid">
+  <section class="card">
+    <h2>Case details</h2>
+    <label>Driver ID <input id="driver" value="driver1"></label>
+    <label>Vehicle ID <input id="vehicle" value="car1"></label>
+    <div class="row">
+      <label>Speed (km/h) <input id="speed" type="number" value="95" min="0"></label>
+      <label>Speed limit (km/h) <input id="limit" type="number" value="60" min="1"></label>
+    </div>
+    <label>Licence
+      <select id="licence">
+        <option value="valid">Valid</option>
+        <option value="none">No licence</option>
+        <option value="expired">Expired licence</option>
+      </select>
+    </label>
+    <label>DL detection confidence: <b id="confVal">0.90</b>
+      <input id="confidence" type="range" min="0" max="1" step="0.01" value="0.90">
+    </label>
+    <fieldset>
+      <legend>Detected / observed</legend>
+      <label class="check"><input type="checkbox" id="no_helmet"> No helmet (motorcycle)</label>
+      <label class="check"><input type="checkbox" id="motorcycle"> Rides motorcycle</label>
+      <label class="check"><input type="checkbox" id="no_seat_belt"> No seat belt</label>
+      <label class="check"><input type="checkbox" id="red_light"> Red light crossed</label>
+      <label class="check"><input type="checkbox" id="wrong_way"> Wrong way</label>
+      <label class="check"><input type="checkbox" id="phone"> Using phone</label>
+      <label class="check"><input type="checkbox" id="illegal_parking"> Illegal parking</label>
+      <label class="check"><input type="checkbox" id="owner"> Driver owns vehicle</label>
+      <label class="check"><input type="checkbox" id="previous_many"> Many previous violations</label>
+      <label class="check"><input type="checkbox" id="emergency"> Emergency vehicle</label>
+      <label class="check"><input type="checkbox" id="on_duty"> On duty</label>
+    </fieldset>
+    <button id="run">Run inference</button>
+    <div class="samples">
+      <button data-sample="speed">Sample: severe speeding</button>
+      <button data-sample="helmet">Sample: no helmet</button>
+      <button data-sample="emergency">Sample: ambulance exception</button>
+      <button data-sample="uncertain">Sample: uncertain DL (p &lt; τ)</button>
+    </div>
+  </section>
+
+  <section class="card" id="resultCard">
+    <h2>Advisor result</h2>
+    <div id="result"><p class="muted">Fill the case and press “Run inference”.</p></div>
+  </section>
+</main>
+
+<section class="wrap card">
+  <h2>Knowledge base — 25 rules</h2>
+  <div id="rules" class="rules"><p class="muted">Loading rules from backend…</p></div>
+</section>
+
+<footer class="wrap">
+  <p>Traffic Rules and Fine Advisor · AIC372 semester project demo.
+  Fine categories only — official amounts must be verified from the current schedule.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
